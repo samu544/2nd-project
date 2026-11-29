@@ -31,14 +31,26 @@ jobs:
           python-version: "3.12"
 
       - name: Install Dependencies
-        run: pip install requests
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
 
       - name: Run StreamFree
         run: |
-          mkdir -p output5
+          mkdir -p "$GITHUB_WORKSPACE/output5"
 
-          python private/emb/ausppv.py \
-            -o "$GITHUB_WORKSPACE/output5/ausppv.json"
+          cd "$GITHUB_WORKSPACE/private/emb"
+
+          python ausppv.py
+
+          if [ ! -f ausppv.json ]; then
+            echo "ERROR: ausppv.json not generated"
+            echo "Directory contents:"
+            ls -lah
+            exit 1
+          fi
+
+          cp ausppv.json "$GITHUB_WORKSPACE/output5/ausppv.json"
 
       - name: Encode Output
         env:
@@ -50,7 +62,13 @@ jobs:
 
       - name: Verify Output
         run: |
-          test -f output5/ausppv.json || exit 1
+          if [ ! -f output5/ausppv.json ]; then
+            echo "ERROR: Encoded output missing"
+            ls -lah output5
+            exit 1
+          fi
+
+          echo "Output verified:"
           ls -lh output5/ausppv.json
 
       - name: Push to Main Repo
