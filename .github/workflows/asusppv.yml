@@ -37,12 +37,12 @@ jobs:
         run: |
           mkdir -p output2
           python private/emb/ausppv.py \
-            -o "$GITHUB_WORKSPACE/output2/ausppv.json"
+            -o "$GITHUB_WORKSPACE/output5/ausppv.json"
 
       - name: Encode Output
         env:
           ENCODE: "true"
-          OUTPUT_DIR: ${{ github.workspace }}/output2
+          OUTPUT_DIR: ${{ github.workspace }}/output5
           PYTHON_SCRIPT: ${{ secrets.x7Kp9mQ44 }}
         run: |
           python -c "$PYTHON_SCRIPT"
