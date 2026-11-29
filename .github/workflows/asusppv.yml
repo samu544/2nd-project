@@ -1,0 +1,62 @@
+
+name: StreamFree Crawl & Encode
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout Main Repo
+        uses: actions/checkout@v4
+
+      - name: Checkout Private Repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.PRIVATE_REPO }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: private
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Run StreamFree
+        run: |
+          mkdir -p output2
+          python private/emb/ausppv.py \
+            -o "$GITHUB_WORKSPACE/output2/ausppv.json"
+
+      - name: Encode Output
+        env:
+          ENCODE: "true"
+          OUTPUT_DIR: ${{ github.workspace }}/output2
+          PYTHON_SCRIPT: ${{ secrets.x7Kp9mQ44 }}
+        run: |
+          python -c "$PYTHON_SCRIPT"
+
+      - name: Push to Main Repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add output2/ausppv.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to push."
+          else
+            git commit -m "Update PPVTV JSON"
+            git push
+          fi
