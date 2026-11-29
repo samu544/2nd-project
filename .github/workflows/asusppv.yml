@@ -35,7 +35,8 @@ jobs:
 
       - name: Run StreamFree
         run: |
-          mkdir -p output2
+          mkdir -p output5
+
           python private/emb/ausppv.py \
             -o "$GITHUB_WORKSPACE/output5/ausppv.json"
 
@@ -47,12 +48,17 @@ jobs:
         run: |
           python -c "$PYTHON_SCRIPT"
 
+      - name: Verify Output
+        run: |
+          test -f output5/ausppv.json || exit 1
+          ls -lh output5/ausppv.json
+
       - name: Push to Main Repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add output2/ausppv.json
+          git add output5/ausppv.json
 
           if git diff --cached --quiet; then
             echo "No changes to push."
