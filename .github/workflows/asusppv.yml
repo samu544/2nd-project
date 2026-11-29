@@ -41,7 +41,7 @@ jobs:
 
           cd "$GITHUB_WORKSPACE/private/emb"
 
-          python ausppv.py
+          python ausppv.py /dev/null 2>&1
 
           if [ ! -f ausppv.json ]; then
             echo "ERROR: ausppv.json not generated"
