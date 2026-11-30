@@ -33,7 +33,7 @@ jobs:
 
       - name: Run tvguide
         run: |
-          php private/emb/lat18.php > /dev/null 2>&1
+          php private/emb/lat18.php
 
       - name: Encode Output
         env:
