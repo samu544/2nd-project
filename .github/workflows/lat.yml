@@ -24,17 +24,17 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           path: private
 
-      # PHP setup
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
           extensions: curl, dom, mbstring, json, libxml
 
-      - name: Run tvguide
+      - name: Run TVGuide
         run: |
-          mkdir -p output6
           php private/emb/lat18.php > /dev/null 2>&1
+          mkdir -p output6
+          cp private/emb/la-18-hd.json output6/la-18-hd.json
 
       - name: Encode Output
         env:
@@ -54,6 +54,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to push."
           else
-            git commit -m "Update StreamFree JSON"
+            git commit -m "Update TVGuide JSON"
             git push
           fi
