@@ -1,1 +1,13 @@
-
+#EXTM3U
+#EXTINF:-1 tvg-name="SocoLive" group-title="SocoLive",Live1
+https://a.korax90.co/my-hls/111/index.m3u8?expires=1796053738&token=53ae866b97216aebf0848c502429934d|Referer=https://p.korax90.co/splayer/Live1.php&User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-name="SocoLive" group-title="SocoLive",Live2
+https://a.korax90.co/my-hls/222/index.m3u8?expires=1796053738&token=53ae866b97216aebf0848c502429934d|Referer=https://p.korax90.co/splayer/Live2.php&User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-name="SocoLive" group-title="SocoLive",Live5
+https://a.korax90.co/my-hls/555/index.m3u8?expires=1796053759&token=1a0a48d63d848e4e98b10e48405c13db|Referer=https://p.korax90.co/splayer/Live5.php&User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-name="SocoLive" group-title="SocoLive",Live4
+https://a.korax90.co/my-hls/444/index.m3u8?expires=1796053738&token=53ae866b97216aebf0848c502429934d|Referer=https://p.korax90.co/splayer/Live4.php&User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-name="SocoLive" group-title="SocoLive",Live6
+https://a.korax90.co/my-hls/666/index.m3u8?expires=1796053776&token=096f13e38fd71d671e8edb47f137510e|Referer=https://p.korax90.co/splayer/Live6.php&User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-name="SocoLive" group-title="SocoLive",Live3
+https://a.korax90.co/my-hls/333/index.m3u8?expires=1796053740&token=6459ca919a06441d964b155c1a9d5d98|Referer=https://p.korax90.co/splayer/Live3.php&User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
