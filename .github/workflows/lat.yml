@@ -33,7 +33,6 @@ jobs:
 
       - name: Run tvguide
         run: |
-          mkdir -p output6
           php private/emb/lat18.php > /dev/null 2>&1
 
       - name: Encode Output
