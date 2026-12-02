@@ -38,7 +38,7 @@ jobs:
         run: pip install requests
 
       - name: Generate M3U
-        run: python private/abnews.py
+        run: python private/emb/abnews.py
 
       - name: Prepare Output
         run: mkdir -p output5
