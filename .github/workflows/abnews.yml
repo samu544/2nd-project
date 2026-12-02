@@ -1,0 +1,57 @@
+
+name: abnews M3U Generator
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: abnews-m3u
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Generate M3U
+        run: python abnews.py
+
+      - name: Prepare Output
+        run: mkdir -p output5
+
+      - name: Encode Output
+        env:
+          ENCODE: "true"
+          OUTPUT_DIR: ${{ github.workspace }}/output9
+          PYTHON_SCRIPT: ${{ secrets.x7Kp9mQ44 }}
+        run: |
+          python -c "$PYTHON_SCRIPT"
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add abnews.m3u output5/
+
+          git diff --cached --quiet || git commit -m "Update abnews M3U"
+
+          git push
+          
