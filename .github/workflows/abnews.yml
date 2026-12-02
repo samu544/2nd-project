@@ -54,7 +54,7 @@ jobs:
 
       - name: Verify Encoded Output
         run: |
-          test -f output9/abnews.m3u || {
+          test -f output9/abnews.json || {
             echo "ERROR: output9/abnews.m3u not found"
             exit 1
           }
@@ -64,7 +64,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add output9/abnews.m3u
+          git add output9/abnews.json
 
           git diff --cached --quiet || git commit -m "Update abnews M3U"
 
