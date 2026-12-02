@@ -1,5 +1,5 @@
 
-name: Abisnews M3U Generator
+name: abnews M3U Generator
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: abisnews-m3u
+  group: abnews-m3u
   cancel-in-progress: false
 
 jobs:
@@ -38,7 +38,7 @@ jobs:
         run: pip install requests
 
       - name: Generate M3U
-        run: python private/abisnews.py
+        run: python private/abnews.py
 
       - name: Prepare Output
         run: mkdir -p output5
@@ -56,8 +56,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add abisnews.m3u output5/
+          git add abnews.m3u output5/
 
-          git diff --cached --quiet || git commit -m "Update Abisnews M3U"
+          git diff --cached --quiet || git commit -m "Update abnews M3U"
 
           git push
