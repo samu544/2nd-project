@@ -1,0 +1,90 @@
+
+name: Kora Crawl & Encode
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kora-crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout Main Repo
+        uses: actions/checkout@v4
+
+      - name: Checkout Private Repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.PRIVATE_REPO }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: private
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 deep-translator translators
+
+      - name: Run Kora1
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/kora1"
+
+          cd "$GITHUB_WORKSPACE/private/emb"
+
+          python -u kora1.py 2>&1
+
+          if [ ! -f playlist.json ]; then
+            echo "ERROR: playlist.json not generated"
+            echo "Directory contents:"
+            ls -lah
+            exit 1
+          fi
+
+          cp playlist.jsob "$GITHUB_WORKSPACE/kora1/playlist.json"
+
+      - name: Encode Output
+        env:
+          ENCODE: "true"
+          OUTPUT_DIR: ${{ github.workspace }}/kora1
+          PYTHON_SCRIPT: ${{ secrets.x7Kp9mQ44 }}
+        run: |
+          python -c "$PYTHON_SCRIPT"
+
+      - name: Verify Output
+        run: |
+          if [ ! -s kora1/playlist.json ]; then
+            echo "ERROR: Encoded playlist missing or empty"
+            ls -lah output5
+            exit 1
+          fi
+
+          echo "Output verified:"
+          ls -lh kora1/playlist.json
+
+      - name: Push to Main Repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add kora1/playlist.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to push."
+          else
+            git commit -m "Update Kora playlist"
+            git push
+          fi
