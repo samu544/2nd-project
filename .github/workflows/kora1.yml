@@ -54,7 +54,7 @@ jobs:
             exit 1
           fi
 
-          cp playlist.jsob "$GITHUB_WORKSPACE/kora1/playlist.json"
+          cp playlist.json "$GITHUB_WORKSPACE/kora1/playlist.json"
 
       - name: Encode Output
         env:
@@ -68,7 +68,7 @@ jobs:
         run: |
           if [ ! -s kora1/playlist.json ]; then
             echo "ERROR: Encoded playlist missing or empty"
-            ls -lah output5
+            ls -lah kora1
             exit 1
           fi
 
